@@ -3,7 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { PrismaClient } from "@prisma/client";
 import {routes} from "./routes/routes.js"
-import { createUser, deleteAllUsers, deleteMe, getDetails } from "./controllers/userController.js";
+import { Login, createUser, deleteAllUsers, deleteMe, getDetails } from "./controllers/userController.js";
 
 dotenv.config();
 
@@ -14,11 +14,12 @@ app.use(routes)
 
 async function main() {
   
-  console.log( await prisma.users.findMany())
+  // console.log( await prisma.users.findMany())
   // createUser()
   // deleteMe()
   // deleteAllUsers()
   // getDetails()
+  // Login()
 }
 
 main()
