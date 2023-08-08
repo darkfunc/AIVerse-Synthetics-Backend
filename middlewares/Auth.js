@@ -1,11 +1,11 @@
 import jwt from 'jsonwebtoken'
-import { prisma } from '..'
-import Response from '../schemas/response'
+import { prisma } from '../prisma/prisma.js'
+import Response from '../schemas/response.js'
 
 async function Auth(req, res, next) {
     try {
-        let tk = req.headers.Authorization
-        tk = tk[tk.length - 1]
+        let tk = req.headers.authorization
+        tk = tk.trim()
         const decoded = jwt.verify(tk, process.env.JWT_SECRET)
         const usersexsists = await prisma.users.findUnique({
             where: {
@@ -23,7 +23,8 @@ async function Auth(req, res, next) {
     catch (err) {
         console.log(err)
         let _err = err.message.split(' - ')
-        console.log(Response(_err[0], _err[1], []))
+        let resp = Response(_err[0], _err[1], [])
+        res.status(501).json(resp.response)
     }
 
 }

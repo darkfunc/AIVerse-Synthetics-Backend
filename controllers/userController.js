@@ -1,4 +1,4 @@
-import { prisma } from '../index.js';
+import { prisma } from '../prisma/prisma.js';
 import { validate } from '../libs/validator.js';
 import Response from '../schemas/response.js';
 import bcrypt from 'bcrypt';
@@ -70,8 +70,8 @@ async function deleteAllUsers(){
   }
 }
 
-async function getDetails(){
-  const email = "clerov@io"
+async function getDetails(req, res){
+  const email = req.user.email
   try{
      const usersexsists = await prisma.users.findUnique({
       where:{
@@ -79,11 +79,12 @@ async function getDetails(){
       }
      })     
      if(!usersexsists)throw new Error("404 - something went wrong");
-     console.log(usersexsists)
+     return res.status(200).json(usersexsists)
   }
   catch(err){
     let _err = err.message.split(' - ')
-    console.log(Response(_err[0], _err[1], []))
+    let resp = Response(_err[0], _err[1], [])
+    return res.status(resp.status).json(resp.response)
   }
 }
 

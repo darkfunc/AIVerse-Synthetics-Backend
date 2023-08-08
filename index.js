@@ -1,15 +1,15 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { PrismaClient } from "@prisma/client";
 import {routes} from "./routes/routes.js"
 import { Login, createUser, deleteAllUsers, deleteMe, getDetails } from "./controllers/userController.js";
+import { prisma } from "./prisma/prisma.js";
 
 dotenv.config();
 
 const app = express();
 const _port = process.env.PORT || 8080;
-const prisma = new PrismaClient();
+
 
 //MiddleWares
 
@@ -40,5 +40,3 @@ main()
 app.listen(_port, () => {
   console.log(`App is listening to port: ${_port}`);
 });
-
-export{prisma}
