@@ -1,13 +1,14 @@
 import { Router } from "express";
-import {createUser} from "../controllers/userController.js"
+import {Login, createUser, Me} from "../controllers/userController.js"
+import {Auth} from "../middlewares/Auth.js"
 
 const routes = Router()
 
 //Authentication Routes 
 
-// routes.post("/auth/signup", createUser)
-// routes.post("/auth/signin")
-// routes.get("/auth/me")
+routes.post("/auth/signup", createUser)
+routes.post("/auth/signin", Login)
+routes.get("/auth/me", Auth, Me)
 // routes.patch("/auth/edit")
 // routes.delete("/auth/delete")
 

@@ -59,7 +59,7 @@ async function deleteMe(){
 async function deleteAllUsers(){
   try{
     const usersexsists = await prisma.users.findMany()
-    if(usersexsists.length<1 || !usersexsists) throw new Error("404 - any of users doesn't exsists!");
+    if(!usersexsists) throw new Error("404 - any of users doesn't exsists!");
     await prisma.users.deleteMany()
     console.log('all users deleted!')
   }
@@ -91,7 +91,7 @@ async function Login(){
     const usersexsists = await prisma.users.findUnique({where:{
       email:"clerov@io"
     }})
-    if(!usersexsists || usersexsists.length<1)throw new Error("404 - user doesn't exsists!");
+    if(!usersexsists)throw new Error("404 - user doesn't exsists!");
     const passwordIsValid = await bcrypt.compare('apple123', usersexsists.password)
     if(!passwordIsValid)throw new Error("401 - Incorrect password!");
     const tk = jwt.sign({
@@ -108,5 +108,8 @@ async function Login(){
     console.log(Response(_err[0], _err[1], []))
   }
 }
+async function Me(req, res){
+  return res.status(200).json(req.user)
+}
 
-export { createUser, deleteMe, deleteAllUsers, getDetails, Login }
+export { createUser, deleteMe, deleteAllUsers, getDetails, Login, Me }
