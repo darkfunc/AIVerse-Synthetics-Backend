@@ -4,7 +4,7 @@ import Response from '../schemas/response'
 
 async function Auth(req, res, next) {
     try {
-        let tk = req.headers.authorization
+        let tk = req.headers.Authorization
         tk = tk[tk.length - 1]
         const decoded = jwt.verify(tk, process.env.JWT_SECRET)
         const usersexsists = await prisma.users.findUnique({

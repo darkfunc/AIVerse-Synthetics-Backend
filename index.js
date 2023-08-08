@@ -10,6 +10,11 @@ dotenv.config();
 const app = express();
 const _port = process.env.PORT || 8080;
 const prisma = new PrismaClient();
+
+//MiddleWares
+
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
 app.use(routes)
 
 async function main() {

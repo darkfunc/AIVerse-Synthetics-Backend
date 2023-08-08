@@ -4,11 +4,11 @@ import Response from '../schemas/response.js';
 import bcrypt from 'bcrypt';
 import jwt from "jsonwebtoken"
 
-async function createUser() {
+async function createUser(req, res) {
   const obj = {
-    name: 'sithika',
-    email: 'clerov@io',
-    password: 'apple123'
+    name: req.body.name,
+    email: req.body.email,
+    password: req.body.password
   }
   try{
     if (!validate(obj)) throw new Error('400 - required data is missing!');
@@ -26,11 +26,12 @@ async function createUser() {
         password: hashed
       }
     })
-    console.log('user created')
+    return res.status(201).json(Response(201, "user created successfully", []))
   }
   catch(err){
     let _err = err.message.split(' - ')
-    console.log(Response(_err[0], _err[1], []))
+    let resp = Response(_err[0], _err[1], [])
+    return res.status(resp.status).json(resp.response)
   }
 }
 
@@ -86,26 +87,28 @@ async function getDetails(){
   }
 }
 
-async function Login(){
+async function Login(req, res){
   try{
     const usersexsists = await prisma.users.findUnique({where:{
-      email:"clerov@io"
+      email:req.body.email
     }})
     if(!usersexsists)throw new Error("404 - user doesn't exsists!");
-    const passwordIsValid = await bcrypt.compare('apple123', usersexsists.password)
+    const passwordIsValid = await bcrypt.compare(req.body.password, usersexsists.password)
     if(!passwordIsValid)throw new Error("401 - Incorrect password!");
     const tk = jwt.sign({
       userId:usersexsists.id,
       email:usersexsists.email
     }, process.env.JWT_SECRET, {expiresIn:'6h'})
-    console.log(Response(200, "user authenticated successfully!", [{
+    let resp = Response(200, "user authenticated successfully!", [{
       userId:usersexsists.id, email:usersexsists.email, tk , expiresIn:'6h'
-    }]))
+    }])
+    return res.status(resp.status).json(resp.response)
   }
   catch(err){
     console.log(err)
     let _err = err.message.split(' - ')
-    console.log(Response(_err[0], _err[1], []))
+    let resp = Response(_err[0], _err[1], [])
+    return res.status(resp.status).json(resp.response)
   }
 }
 async function Me(req, res){
