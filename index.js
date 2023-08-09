@@ -24,6 +24,9 @@ async function main() {
   if(!process.env.DATABASE_URL){
     throw new Error('database path not found, add it to .env file')
   }
+  if(!process.env.OPENAI_KEY){
+    throw new Error('openai api key not found, add it to .env file')
+  }
 }
 
 main()
