@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {Login, createUser, Me, getDetails} from "../controllers/userController.js";
+import {Login, createUser, Me, getDetails, deleteMe, editUser} from "../controllers/userController.js";
 import {Auth} from "../middlewares/Auth.js"
 
 const routes = Router()
@@ -9,8 +9,9 @@ const routes = Router()
 routes.post("/auth/signup", createUser)
 routes.post("/auth/signin", Login)
 routes.get("/auth/me", Auth, Me)
-routes.get("/auth/see", Auth, getDetails)
-// routes.delete("/auth/delete")
+routes.get("/auth/data", Auth, getDetails)
+routes.delete("/auth/delete", Auth, deleteMe)
+routes.patch("/auth/edit", Auth, editUser)
 
 // API Routes
 

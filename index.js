@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import {routes} from "./routes/routes.js"
-import { Login, createUser, deleteAllUsers, deleteMe, getDetails } from "./controllers/userController.js";
 import { prisma } from "./prisma/prisma.js";
 
 dotenv.config();
@@ -16,15 +15,15 @@ const _port = process.env.PORT || 8080;
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 app.use(routes)
+app.use(cors())
 
 async function main() {
-  
-  // console.log( await prisma.users.findMany())
-  // createUser()
-  // deleteMe()
-  // deleteAllUsers()
-  // getDetails()
-  // Login()
+  if(!process.env.JWT_SECRET){
+    throw new Error('jwt secret not found, add it to .env file')
+  }
+  if(!process.env.DATABASE_URL){
+    throw new Error('database path not found, add it to .env file')
+  }
 }
 
 main()

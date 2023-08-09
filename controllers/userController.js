@@ -10,14 +10,14 @@ async function createUser(req, res) {
     email: req.body.email,
     password: req.body.password
   }
-  try{
-    if (!validate(obj)) throw new Error('400 - required data is missing!');
+  try {
+    if (!validate(obj)) throw new Error('custom - 400 - required data is missing!');
     const usersexsists = await prisma.users.findUnique({
       where: {
         email: obj.email
       }
     })
-    if (usersexsists) throw new Error('409 - user already exsists!');
+    if (usersexsists) throw new Error('custom - 409 - user already exsists!');
     let hashed = await bcrypt.hash(obj.password, 10)
     await prisma.users.create({
       data: {
@@ -28,92 +28,133 @@ async function createUser(req, res) {
     })
     return res.status(201).json(Response(201, "user created successfully", []))
   }
-  catch(err){
-    let _err = err.message.split(' - ')
-    let resp = Response(_err[0], _err[1], [])
-    return res.status(resp.status).json(resp.response)
+  catch (err) {
+    if (err.message.includes("custom")) {
+      let _err = err.message.split(' - ')
+      let resp = Response(_err[1], _err[2], [])
+      return res.status(resp.status).json(resp.response)
+    }
+    console.log(err)
   }
 }
 
-async function deleteMe(){
-  try{
-    const email = 'sithika@me'
+async function deleteMe(req, res) {
+  try {
+    const email = req.body.email
     const usersexsists = await prisma.users.findUnique({
-      where:{
-        email:email
+      where: {
+        email: email
       }
     })
-    if(!usersexsists) throw new Error("404 - user doesn't exsists!");
+    if (!usersexsists) throw new Error("custom - 404 - user doesn't exsists!");
     await prisma.users.delete({
-      where:{
-        email:email
+      where: {
+        email: email
       }
     })
-    return console.log('user deleted!')
+    return res.status(200).json(Response(200, "account deleted successfully :(", []).response)
   }
-  catch(err){
-    let _err = err.message.split(' - ')
-    console.log(Response(_err[0], _err[1], []))
+  catch (err) {
+    if (err.message.includes("custom")) {
+      let _err = err.message.split(' - ')
+      let resp = Response(_err[1], _err[2], [])
+      return res.status(resp.status).json(resp.response)
+    }
+    console.log(err)
   }
 }
 
-async function deleteAllUsers(){
-  try{
+async function deleteAllUsers() {
+  try {
     const usersexsists = await prisma.users.findMany()
-    if(!usersexsists) throw new Error("404 - any of users doesn't exsists!");
+    if (!usersexsists) throw new Error("custom - 404 - any of users doesn't exsists!");
     await prisma.users.deleteMany()
     console.log('all users deleted!')
   }
-  catch(err){
-    let _err = err.message.split(' - ')
-    console.log(Response(_err[0], _err[1], []))
+  catch (err) {
+    if (err.message.includes("custom")) {
+      let _err = err.message.split(' - ')
+      let resp = Response(_err[1], _err[2], [])
+      console.log(resp.response)
+    }
+    console.log(err)
   }
 }
 
-async function getDetails(req, res){
+async function getDetails(req, res) {
   const email = req.user.email
-  try{
-     const usersexsists = await prisma.users.findUnique({
-      where:{
-        email:email
+  try {
+    const usersexsists = await prisma.users.findUnique({
+      where: {
+        email: email
       }
-     })     
-     if(!usersexsists)throw new Error("404 - something went wrong");
-     return res.status(200).json(usersexsists)
+    })
+    if (!usersexsists) throw new Error("custom - 404 - something went wrong");
+    return res.status(200).json(usersexsists)
   }
-  catch(err){
-    let _err = err.message.split(' - ')
-    let resp = Response(_err[0], _err[1], [])
-    return res.status(resp.status).json(resp.response)
+  catch (err) {
+    if (err.message.includes("custom")) {
+      let _err = err.message.split(' - ')
+      let resp = Response(_err[1], _err[2], [])
+      return res.status(resp.status).json(resp.response)
+    }
+    console.log(err)
   }
 }
 
-async function Login(req, res){
-  try{
-    const usersexsists = await prisma.users.findUnique({where:{
-      email:req.body.email
-    }})
-    if(!usersexsists)throw new Error("404 - user doesn't exsists!");
+async function Login(req, res) {
+  try {
+    const usersexsists = await prisma.users.findUnique({
+      where: {
+        email: req.body.email
+      }
+    })
+    if (!usersexsists) throw new Error("custom - 404 - user doesn't exsists!");
     const passwordIsValid = await bcrypt.compare(req.body.password, usersexsists.password)
-    if(!passwordIsValid)throw new Error("401 - Incorrect password!");
+    if (!passwordIsValid) throw new Error("custom - 401 - Incorrect password!");
     const tk = jwt.sign({
-      userId:usersexsists.id,
-      email:usersexsists.email
-    }, process.env.JWT_SECRET, {expiresIn:'6h'})
+      userId: usersexsists.id,
+      email: usersexsists.email
+    }, process.env.JWT_SECRET, { expiresIn: '6h' })
     let resp = Response(200, "user authenticated successfully!", [{
-      userId:usersexsists.id, email:usersexsists.email, tk , expiresIn:'6h'
+      userId: usersexsists.id, email: usersexsists.email, tk, expiresIn: '6h'
     }])
     return res.status(resp.status).json(resp.response)
   }
-  catch(err){
+  catch (err) {
+    if (err.message.includes("custom")) {
+      let _err = err.message.split(' - ')
+      let resp = Response(_err[1], _err[2], [])
+      return res.status(resp.status).json(resp.response)
+    }
     console.log(err)
-    let _err = err.message.split(' - ')
-    let resp = Response(_err[0], _err[1], [])
-    return res.status(resp.status).json(resp.response)
   }
 }
-async function Me(req, res){
+async function Me(req, res) {
   return res.status(200).json(req.user)
 }
 
-export { createUser, deleteMe, deleteAllUsers, getDetails, Login, Me }
+async function editUser(req, res){
+  try{
+    
+    await prisma.users.update({
+      where:{
+        email:req.user.email
+      },
+      data:{
+        name:req.body.name,
+      }
+    })
+    return res.status(200).json(Response(200, "user details changed successfully", []))
+  }
+  catch(err){
+    if (err.message.includes("custom")) {
+      let _err = err.message.split(' - ')
+      let resp = Response(_err[1], _err[2], [])
+      return res.status(resp.status).json(resp.response)
+    }
+    console.log(err)
+  }
+}
+
+export { createUser, deleteMe, getDetails, Login, Me, editUser }
