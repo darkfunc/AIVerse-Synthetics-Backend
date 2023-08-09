@@ -7,12 +7,13 @@ async function Auth(req, res, next) {
         let tk = req.headers.authorization
         tk = tk.trim()
         const decoded = jwt.verify(tk, process.env.JWT_SECRET)
+        if(!decoded.email)throw new Error("custom - 409 - unauthorized");
         const usersexsists = await prisma.users.findUnique({
             where: {
                 email: decoded.email
             }
         })
-        if (!usersexsists) throw new Error("401 - user doesn't exsists");
+        if (!usersexsists) throw new Error("custom - 401 - user doesn't exsists");
         req.user = {
             id: usersexsists.id,
             email: usersexsists.email,
@@ -21,11 +22,13 @@ async function Auth(req, res, next) {
         next()
     }
     catch (err) {
-        console.log(err)
-        let _err = err.message.split(' - ')
-        let resp = Response(_err[0], _err[1], [])
-        res.status(501).json(resp.response)
+        if (err.message.includes("custom")) {
+            let _err = err.message.split(' - ')
+            let resp = Response(_err[1], _err[2], [])
+            return res.status(resp.status).json(resp.response)
+          }
+          console.log(err)
+        }
     }
 
-}
 export{Auth}

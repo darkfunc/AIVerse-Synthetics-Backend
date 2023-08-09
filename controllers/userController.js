@@ -40,10 +40,11 @@ async function createUser(req, res) {
 
 async function deleteMe(req, res) {
   try {
-    const email = req.body.email
+    const email = req.user.email
     const usersexsists = await prisma.users.findUnique({
       where: {
-        email: email
+        email: email,
+        id:req.user.userId
       }
     })
     if (!usersexsists) throw new Error("custom - 404 - user doesn't exsists!");
@@ -139,7 +140,8 @@ async function editUser(req, res){
     
     await prisma.users.update({
       where:{
-        email:req.user.email
+        email:req.user.email,
+        id:req.user.userId
       },
       data:{
         name:req.body.name,
