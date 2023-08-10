@@ -3,7 +3,6 @@ import cors from "cors";
 import dotenv from "dotenv";
 import {routes} from "./routes/routes.js"
 import { prisma } from "./config/prisma.js";
-import { generateImage } from "./controllers/imageController.js";
 
 dotenv.config();
 
@@ -28,6 +27,7 @@ async function main() {
   if(!process.env.OPENAI_KEY){
     throw new Error('openai api key not found, add it to .env file')
   }
+  console.log(await prisma.images.findMany())
 }
 
 main()

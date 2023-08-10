@@ -17,7 +17,7 @@ routes.patch("/auth/edit", Auth, editUser)
 // API Routes
 
 // routes.get("api/texts")
-routes.get("api/images", Auth, generateImage)
+routes.get("/api/images", Auth, generateImage)
 // routes.get("api/images/:id")
 // routes.get("api/texts/:id")
 // routes.delete("api/images/:id")

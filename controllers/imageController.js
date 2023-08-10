@@ -17,12 +17,12 @@ async function generateImage(req, res){
         if(image.status!==200 && image.status!==201){
             throw new Error("custom - 401 - something went wrong")
         }
-        prisma.images.create({
+        await prisma.images.create({
             data:{
                 title:req.body.prompt,
-                url:image.data.data,
-                userId:req.user.userId,
-                createdAt:Date.now()
+                url:image.data.data[0].url,
+                userId:req.user.id,
+                createdAt:new Date(),
             }
         })
         return res.status(201).json(Response(201, 'image generation successfull!', [{prompt:req.body.prompt, url:image.data.data[0].url}]))
