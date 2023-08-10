@@ -6,7 +6,7 @@ function Response(statusCode, message, data){
         success: statusCode!==200 && statusCode!==201 ? false : true,
         message,
         data: data.length < 1 ? [] : new Array(...data),
-        createdAt: new Date().getTime()
+        createdAt: new Date()
       }
    }
    return res 
