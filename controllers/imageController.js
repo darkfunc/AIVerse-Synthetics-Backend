@@ -31,9 +31,19 @@ async function generateImage(req, res){
         if (err.message.includes("custom")) {
             let _err = err.message.split(' - ')
             let resp = Response(_err[1], _err[2], [])
-            console.log(resp.response)
+            return res.status(resp.status).json(resp.response)
           }
-          console.log(err)
-    }
+          console.log(err)}
 }
-export{generateImage}
+async function getUserImages(req, res){
+try{
+    const images = await prisma.images.findMany({where:{
+        userId:req.user.id
+    }})
+    return res.status(200).json(Response(200, 'fetched images successfully!', images))
+}
+catch(err){
+        return res.status(401).json(err)
+}
+}
+export{generateImage, getUserImages}

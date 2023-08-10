@@ -27,7 +27,6 @@ async function main() {
   if(!process.env.OPENAI_KEY){
     throw new Error('openai api key not found, add it to .env file')
   }
-  console.log(await prisma.images.findMany())
 }
 
 main()
