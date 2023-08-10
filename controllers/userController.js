@@ -1,4 +1,4 @@
-import { prisma } from '../prisma/prisma.js';
+import { prisma } from '../config/prisma.js';
 import { validate } from '../libs/validator.js';
 import Response from '../schemas/response.js';
 import bcrypt from 'bcrypt';

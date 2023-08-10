@@ -2,7 +2,8 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import {routes} from "./routes/routes.js"
-import { prisma } from "./prisma/prisma.js";
+import { prisma } from "./config/prisma.js";
+import { generateImage } from "./controllers/imageController.js";
 
 dotenv.config();
 
@@ -42,3 +43,4 @@ main()
 app.listen(_port, () => {
   console.log(`App is listening to port: ${_port}`);
 });
+

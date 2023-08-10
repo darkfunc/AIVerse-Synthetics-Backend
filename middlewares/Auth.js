@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { prisma } from '../prisma/prisma.js'
+import { prisma } from '../config/prisma.js'
 import Response from '../schemas/response.js'
 
 async function Auth(req, res, next) {
