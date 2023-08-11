@@ -1,8 +1,12 @@
 import { prisma } from "../config/prisma.js";
 import Response from "../schemas/response.js";
 import {openai}from "../config/openai.js"
+import {download} from "../libs/downloader.js"
+import {fileURLToPath} from "node:url"
+import {dirname} from "node:path"
 
 async function generateImage(req, res){
+    const __dirname = dirname(fileURLToPath(import.meta.url).split("controllers").join("").trim())
     try{
         if(!req.body.prompt){
             throw new Error("custom - 501 - invalid body form!")
@@ -17,15 +21,16 @@ async function generateImage(req, res){
         if(image.status!==200 && image.status!==201){
             throw new Error("custom - 401 - something went wrong")
         }
+        const filePath = await download(image.data.data[0].url.trim(), req.user.id.toString(), req.body.prompt.split(" ").join("-"), __dirname)
         await prisma.images.create({
             data:{
                 title:req.body.prompt,
-                url:image.data.data[0].url,
+                url:filePath,
                 userId:req.user.id,
                 createdAt:new Date(),
             }
         })
-        return res.status(201).json(Response(201, 'image generation successfull!', [{prompt:req.body.prompt, url:image.data.data[0].url}]))
+        return res.status(201).json(Response(201, 'image generation successfull!', [{prompt:req.body.prompt, url:filePath}]))
     }
     catch(err){
         if (err.message.includes("custom")) {

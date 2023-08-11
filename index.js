@@ -3,12 +3,14 @@ import cors from "cors";
 import dotenv from "dotenv";
 import {routes} from "./routes/routes.js"
 import { prisma } from "./config/prisma.js";
+import {fileURLToPath} from "node:url"
+import path, {dirname} from "node:path"
 
 dotenv.config();
 
 const app = express();
 const _port = process.env.PORT || 8080;
-
+const __dirname = dirname(fileURLToPath(import.meta.url).split("controllers").join("").trim())
 
 //MiddleWares
 
@@ -16,6 +18,7 @@ app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 app.use(routes)
 app.use(cors())
+app.use('/api/v1/downloads/', express.static(path.join(__dirname, 'downloads')))
 
 async function main() {
   if(!process.env.JWT_SECRET){
