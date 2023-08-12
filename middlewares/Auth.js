@@ -22,12 +22,9 @@ async function Auth(req, res, next) {
         next()
     }
     catch (err) {
-        if (err.message.includes("custom")) {
-            let _err = err.message.split(' - ')
-            let resp = Response(_err[1], _err[2], [])
-            return res.status(resp.status).json(resp.response)
-          }
-          console.log(err)
+
+            return res.status(401).json(Response(401, err.message, []))
+
         }
     }
 
