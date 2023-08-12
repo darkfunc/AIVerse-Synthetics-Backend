@@ -45,8 +45,11 @@ try{
     const images = await prisma.images.findMany({where:{
         userId:req.user.id
     }})
-    const images_modified = images.map(({url})=>{
-        return url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${url}`.trim()
+    const images_modified = images.map((image)=>{
+        let url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${image.url}`.trim()
+        let _image = image
+        _image.url = url
+        return _image
     })
     console.log(images_modified)
     return res.status(200).json(Response(200, 'fetched images successfully!', images_modified))
