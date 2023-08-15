@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {Login, createUser, Me, getDetails, deleteMe, editUser} from "../controllers/userController.js";
 import {Auth} from "../middlewares/Auth.js"
-import {generateImage, getUserImages} from "../controllers/imageController.js"
+import {deleteImages, generateImage, getUserImages} from "../controllers/imageController.js"
 
 const routes = Router()
 
@@ -16,13 +16,13 @@ routes.patch("/auth/edit", Auth, editUser)
 
 // API Routes
 
-// routes.get("api/texts")
+// routes.get("/api/texts")
 routes.get("/api/images", Auth, generateImage)
 routes.get("/api/user/images", Auth, getUserImages)
-// routes.get("api/texts/:id")
-// routes.delete("api/images/:id")
-// routes.delete("api/texts/:id")
-// routes.delete("api/images")
-// routes.delete("api/texts")
+// routes.get("/api/texts/:id")
+routes.delete("/api/user/images", Auth, deleteImages)
+// routes.delete("/api/texts/:id")
+// routes.delete("/api/images")
+// routes.delete("/api/texts")
 
 export{routes}
