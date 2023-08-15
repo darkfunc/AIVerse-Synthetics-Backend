@@ -91,4 +91,30 @@ try{
     return res.status(501).json(Response(501, err.message , []))
   }
 }
-export{generateImage, getUserImages, deleteImages}
+
+async function findImage(req, res){
+    try{
+        const _id = parseInt(req.body.id)
+        const _image = await prisma.images.findUnique({
+            where:{
+                userId:req.user.id,
+                id:_id
+            }
+        })
+        if(!_image){
+            throw new Error("custom - 200 - any image doesn't exsists")
+        }
+        return res.status(200).json(Response(200, 'fetched image successfully', _image))
+    }
+    catch(err){
+        if (err.message.includes("custom")) {
+            let _err = err.message.split(' - ')
+            let resp = Response(_err[1], _err[2], [])
+            return res.status(resp.status).json(resp.response)
+          }
+          console.log(err)
+          return res.status(501).json(Response(501, err.message , []))
+        }
+}
+
+export{generateImage, getUserImages, deleteImages, findImage}

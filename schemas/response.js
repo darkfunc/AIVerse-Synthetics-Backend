@@ -5,7 +5,7 @@ function Response(statusCode, message, data){
         status:parseInt(statusCode),
         success: statusCode!=200 && statusCode!=201 ? false : true,
         message,
-        data: data.length < 1 ? [] : new Array(...data),
+        data: typeof(data) == "object" ? data : new Array(...data),
         createdAt: new Date()
       }
    }
