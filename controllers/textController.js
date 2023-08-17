@@ -71,4 +71,4 @@ async function deleteText(req, res){
         return res.status(501).json(Response(501, err.message , []))
     }
 }
-export{generateText}
+export{generateText, findText, getUserTexts, deleteText}
