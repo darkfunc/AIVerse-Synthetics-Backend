@@ -18,11 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url).split("controllers").jo
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(routes)
-app.use(cors({
-  origin: 'http://localhost:5173',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], 
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}))
+app.use(cors())
 
 app.use('/api/v1/downloads/', express.static(path.join(__dirname, 'downloads')))
 
