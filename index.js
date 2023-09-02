@@ -14,15 +14,11 @@ const _port = process.env.PORT || 8080;
 const __dirname = dirname(fileURLToPath(import.meta.url).split("controllers").join("").trim())
 
 //MiddleWares
-
+app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(routes)
-app.use(cors({
-  origin: 'http://localhost:5173',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], 
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}))
+
 
 app.use('/api/v1/downloads/', express.static(path.join(__dirname, 'downloads')))
 
