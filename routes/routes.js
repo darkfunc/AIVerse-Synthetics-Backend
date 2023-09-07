@@ -19,14 +19,14 @@ routes.patch("/auth/edit", Auth, editUser)
 
 // Images routes
 routes.post("/api/user/images/new", Auth, generateImage)
-routes.get("/api/user/images/find", Auth, getUserImages)
+routes.get("/api/user/images", Auth, getUserImages)
 routes.delete("/api/user/images/delete", Auth, deleteImages)
-routes.get("/api/user/images", Auth, findImage)
+routes.post("/api/user/images/find", Auth, findImage)
 
 //Text routes
 routes.post("/api/user/texts/new", Auth, generateText)
-routes.get("/api/user/texts/find", Auth, getUserTexts)
+routes.get("/api/user/texts/", Auth, getUserTexts)
 routes.delete("/api/user/texts/delete", Auth, deleteText)
-routes.get("/api/user/texts/", Auth, findText)
+routes.post("/api/user/texts/find", Auth, findText)
 
 export{routes}

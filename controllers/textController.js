@@ -10,22 +10,27 @@ async function generateText(req, res){
         user:req.user.name,
         max_tokens:4000
     })
+    const data   = await _ai.data.choices[0].text
     await prisma.texts.create({data:{
      title:req.body.prompt,
-     userId:req.user.id,
-     content:_ai.data.choices[0].text
-    }})
-    return res.status(200).json(Response(200, 'generated text successfully', {prompt:req.body.prompt, text:_ai.data.choices[0].text}))
+     userId:req.user.id, 
+     content:data,
+     createdAt:new Date()
+    }}).catch(err=>{throw new Error(err)})
+    return res.status(200).json(Response(200, 'generated text successfully', [{prompt:req.body.prompt, text:_ai.data.choices[0].text}]))
   } 
   catch(err){
-    return res.status(501).json(Response(501, err.message, {prompt:req.body.prompt, text:_ai.data.choices[0].text}))
+    return res.status(501).json(Response(501, err.message, []))
 } 
 }
 
 async function findText(req, res){
     try{
         const _id = parseInt(req.body.id)
-        const _text = await prisma.texts.findUnique({
+        if(!_id){
+            throw new Error("custom - 200 - requested text id is missing")
+        }
+        const _text = await prisma.texts.findMany({
             where:{
                 userId:req.user.id,
                 id:_id

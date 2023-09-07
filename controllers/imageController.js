@@ -23,7 +23,7 @@ async function generateImage(req, res){
             throw new Error("custom - 401 - something went wrong")
         }
         const filePath = await download(image.data.data[0].url.trim(), req.user.id.toString(), req.body.prompt.split(" ").join("-"), __dirname)
-        await prisma.images.create({
+        const data = await prisma.images.create({
             data:{
                 title:req.body.prompt,
                 url:filePath,
@@ -31,7 +31,8 @@ async function generateImage(req, res){
                 createdAt:new Date(),
             }
         })
-        return res.status(201).json(Response(201, 'image generation successfull!', [{prompt:req.body.prompt, url:filePath}]))
+        let url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${data.url}`.trim()
+        return res.status(201).json(Response(201, 'image generation successfull!', [{...data, url}]))
     }
     catch(err){
         if (err.message.includes("custom")) {
@@ -52,7 +53,6 @@ try{
         _image.url = url
         return _image
     })
-    console.log(images_modified)
     return res.status(200).json(Response(200, 'fetched images successfully!', images_modified))
 }
 catch(err){
@@ -97,14 +97,15 @@ async function findImage(req, res){
         const _id = parseInt(req.body.id)
         const _image = await prisma.images.findUnique({
             where:{
-                userId:req.user.id,
                 id:_id
             }
         })
+        let img = _image
+        img.url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${_image.url}`.trim()
         if(!_image){
             throw new Error("custom - 200 - any image doesn't exsists")
         }
-        return res.status(200).json(Response(200, 'fetched image successfully', _image))
+        return res.status(200).json(Response(200, 'fetched image successfully', img))
     }
     catch(err){
         if (err.message.includes("custom")) {
