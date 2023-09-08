@@ -8,25 +8,33 @@ const routes = Router()
 
 /*------------- Auth Routes-------------- */
 
-routes.post("/auth/signup", createUser)
-routes.post("/auth/signin", Login)
-routes.get("/auth/me", Auth, Me)
-routes.get("/auth/data", Auth, getDetails)
-routes.delete("/auth/delete", Auth, deleteMe)
-routes.patch("/auth/edit", Auth, editUser)
+const authRoutes = Router()
+
+authRoutes.post("/signup", createUser)
+authRoutes.post("/signin", Login)
+authRoutes.get("/me", Auth, Me)
+authRoutes.get("/data", Auth, getDetails)
+authRoutes.delete("/delete", Auth, deleteMe)
+authRoutes.patch("/edit", Auth, editUser)
 
 /*------------- API Routes-------------- */
 
 // Images routes
-routes.post("/api/user/images/new", Auth, generateImage)
-routes.get("/api/user/images", Auth, getUserImages)
-routes.delete("/api/user/images/delete", Auth, deleteImages)
-routes.post("/api/user/images/find", Auth, findImage)
+
+const apiRoutes = Router()
+
+apiRoutes.post("/images/new", Auth, generateImage)
+apiRoutes.get("/images", Auth, getUserImages)
+apiRoutes.delete("/images/delete", Auth, deleteImages)
+apiRoutes.post("/images/find", Auth, findImage)
 
 //Text routes
-routes.post("/api/user/texts/new", Auth, generateText)
-routes.get("/api/user/texts/", Auth, getUserTexts)
-routes.delete("/api/user/texts/delete", Auth, deleteText)
-routes.post("/api/user/texts/find", Auth, findText)
+apiRoutes.post("/texts/new", Auth, generateText)
+apiRoutes.get("/texts/", Auth, getUserTexts)
+apiRoutes.delete("/texts/delete", Auth, deleteText)
+apiRoutes.post("/texts/find", Auth, findText)
+
+routes.use("/auth", authRoutes)
+routes.use("/api/user", apiRoutes)
 
 export{routes}

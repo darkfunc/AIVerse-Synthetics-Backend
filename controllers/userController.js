@@ -3,6 +3,9 @@ import { validate } from '../libs/validator.js';
 import Response from '../schemas/response.js';
 import bcrypt from 'bcrypt';
 import jwt from "jsonwebtoken"
+import fs from "fs/promises"
+import path, { dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 async function createUser(req, res) {
   const obj = {
@@ -44,13 +47,26 @@ async function deleteMe(req, res) {
     const usersexsists = await prisma.users.findUnique({
       where: {
         email: email,
-        id:req.user.userId
+        id:req.user.id
       }
     })
     if (!usersexsists) throw new Error("custom - 404 - user doesn't exsists!");
+    await prisma.images.deleteMany({
+      where:{
+        userId:req.user.id
+      }
+    })
+    await prisma.images.deleteMany({where:{userId:req.user.id}})
+    await prisma.texts.deleteMany({where:{userId:req.user.id}})
+    const __dirname = dirname(fileURLToPath(import.meta.url).split("controllers").join("").trim())
+    let filePath = path.join(__dirname, `/downloads/${req.user.id}/`)
+    await fs.rm(filePath, {recursive:true, force:true})
+
+
     await prisma.users.delete({
       where: {
-        email: email
+        email: email,
+        id:req.user.id
       }
     })
     return res.status(200).json(Response(200, "account deleted successfully :(", []).response)
@@ -60,23 +76,6 @@ async function deleteMe(req, res) {
       let _err = err.message.split(' - ')
       let resp = Response(_err[1], _err[2], [])
       return res.status(resp.status).json(resp.response)
-    }
-    console.log(err)
-  }
-}
-
-async function deleteAllUsers() {
-  try {
-    const usersexsists = await prisma.users.findMany()
-    if (!usersexsists) throw new Error("custom - 404 - any of users doesn't exsists!");
-    await prisma.users.deleteMany()
-    console.log('all users deleted!')
-  }
-  catch (err) {
-    if (err.message.includes("custom")) {
-      let _err = err.message.split(' - ')
-      let resp = Response(_err[1], _err[2], [])
-      console.log(resp.response)
     }
     console.log(err)
   }
