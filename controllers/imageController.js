@@ -18,7 +18,7 @@ async function generateImage(req, res){
             response_format:'url',
             user:req.user.name,
             size:'1024x1024',
-        })
+        }).catch(err=>{throw new Error(err)})
         if(image.status!==200 && image.status!==201){
             throw new Error("custom - 401 - something went wrong")
         }
@@ -40,7 +40,9 @@ async function generateImage(req, res){
             let resp = Response(_err[1], _err[2], [])
             return res.status(resp.status).json(resp.response)
           }
-          console.log(err)}
+          console.log(err)
+          return res.status(500).json({data:{message:err.message}})
+        }
 }
 async function getUserImages(req, res){
 try{
@@ -95,6 +97,7 @@ try{
 async function findImage(req, res){
     try{
         const _id = parseInt(req.body.id)
+        if(!_id)return res.status(400).json({data:{response:{message:"invalid body form"}}})
         const _image = await prisma.images.findUnique({
             where:{
                 id:_id
