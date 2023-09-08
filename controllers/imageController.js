@@ -31,7 +31,7 @@ async function generateImage(req, res){
                 createdAt:new Date(),
             }
         })
-        let url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${data.url}`.trim()
+        let url = `https://aiversesynthetics.cyclic.cloud/api/v1/downloads/${req.user.id}/${data.url}`.trim()
         return res.status(201).json(Response(201, 'image generation successfull!', [{...data, url}]))
     }
     catch(err){
@@ -50,7 +50,7 @@ try{
         userId:req.user.id
     }})
     const images_modified = images.map((image)=>{
-        let url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${image.url}`.trim()
+        let url = `https://aiversesynthetics.cyclic.cloud/api/v1/downloads/${req.user.id}/${image.url}`.trim()
         let _image = image
         _image.url = url
         return _image
@@ -104,7 +104,7 @@ async function findImage(req, res){
             }
         })
         let img = _image
-        img.url = `http://localhost:${process.env.PORT || 8080}/api/v1/downloads/${req.user.id}/${_image.url}`.trim()
+        img.url = `https://aiversesynthetics.cyclic.cloud/api/v1/downloads/${req.user.id}/${_image.url}`.trim()
         if(!_image){
             throw new Error("custom - 200 - any image doesn't exsists")
         }
