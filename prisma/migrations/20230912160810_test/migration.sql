@@ -9,7 +9,7 @@ CREATE TABLE "Users" (
 -- CreateTable
 CREATE TABLE "Texts" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    "title" TEXT NOT NULL,
+    "prompt" TEXT NOT NULL,
     "content" TEXT NOT NULL,
     "userId" INTEGER NOT NULL,
     "createdAt" DATETIME NOT NULL,
@@ -19,8 +19,8 @@ CREATE TABLE "Texts" (
 -- CreateTable
 CREATE TABLE "Images" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    "title" TEXT NOT NULL,
-    "url" TEXT NOT NULL,
+    "prompt" TEXT NOT NULL,
+    "content" TEXT NOT NULL,
     "userId" INTEGER NOT NULL,
     "createdAt" DATETIME NOT NULL,
     CONSTRAINT "Images_userId_fkey" FOREIGN KEY ("userId") REFERENCES "Users" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
