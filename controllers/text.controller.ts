@@ -47,7 +47,7 @@ const getTextById = async (req: Request, res: Response) => {
     })
 
     if (!text) {
-      return res.status(404).json({ error: 'Text doesn\'t exist' });
+      return res.status(404).json({ message: 'Text doesn\'t exist' });
     }
 
     return res.status(200).json(text);

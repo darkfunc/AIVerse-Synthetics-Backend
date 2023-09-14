@@ -31,7 +31,7 @@ const Auth = async (req: Request, res: Response, next: NextFunction) => {
   }
   catch (err:any) {
     console.log(`!- ${err.message}`)
-    return res.status(409).json({error:"Unauthorized"})
+    return res.status(409).json({message:"Unauthorized"})
   }
 }
 

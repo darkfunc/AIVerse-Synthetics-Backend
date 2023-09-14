@@ -19,10 +19,13 @@ const createImage = async (req: Request, res: Response) => {
       n: 1,
       response_format: "url",
     })
+    if(!openaiResponse.data){
+      return res.status(400).json({ message: 'bad request' });
+    }
     //@ts-ignore
     const isImageDownloaded = await Download(openaiResponse.data[0].url, req.user.id.toString(), prompt.split(" ").join("-"))
     if(!isImageDownloaded){
-      return res.status(501).json({error:"unable to generate your image"})
+      return res.status(501).json({message:"unable to generate your image"})
     }
     const image = await prisma.images.create({data:{
        prompt,
@@ -71,7 +74,7 @@ const getImageById = async (req: Request, res: Response) => {
       }
     })
     if(!userImage){
-      return res.status(404).json({error:"image doesn't exsists"})
+      return res.status(404).json({message:"image doesn't exsists"})
     }
     //@ts-ignore
     return res.status(200).json({...userImage, content:`${process.env.HOST}${process.env.PORT}/public/${req.user.id}/${userImage?.content}`})

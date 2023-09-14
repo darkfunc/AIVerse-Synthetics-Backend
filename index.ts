@@ -34,23 +34,11 @@ const main = async () => {
   if (!JWT_SECRET) {
     throw new Error("JWT_SECRET is missing!");
   }
-  try {
-    await prisma.$connect();
-    app.listen(PORT, () =>
-      console.log(
-        `\n-- server is listening to port:${PORT}\n\thttp://localhost:${PORT}\n`
-      )
-    );
-    process.exit(0)
-  } catch (err:any) {
-    console.error(err.message);
-    process.exit(1);
-  }
 };
 
 main();
 
-(async() => {
+(async () => {
   try {
     await prisma.$disconnect();
     console.log("Prisma disconnected.");
@@ -60,3 +48,9 @@ main();
     process.exit(1);
   }
 })
+
+app.listen(PORT, () =>
+  console.log(
+    `\n-- server is listening to port:${PORT}\n\thttp://localhost:${PORT}\n`
+  )
+);
