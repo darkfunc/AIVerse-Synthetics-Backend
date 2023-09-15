@@ -1,12 +1,24 @@
-import { Router } from "express";
-import { createText, deleteText, getTextById, getTextByUserId } from "../controllers/text.controller";
-import { Auth } from "../middlewares/auth.middleware";
+import { Router } from 'express';
+import {
+  createText,
+  deleteText,
+  getTextById,
+  getTextByUserId,
+} from '../controllers/text.controller';
+import { Auth } from '../middlewares/auth.middleware';
 
-const textRouter:Router = Router()
+const textRouter: Router = Router();
 
-textRouter.post("/create",Auth, createText)
-textRouter.post("/find",Auth, getTextById)
-textRouter.delete("/delete",Auth, deleteText)
-textRouter.get("/all",Auth, getTextByUserId)
+// Route to create and store a text.
+textRouter.post('/create', Auth, createText);
 
-export{textRouter}
+// Route to find a text by its ID.
+textRouter.post('/find', Auth, getTextById);
+
+// Route to delete a text by its ID.
+textRouter.delete('/delete', Auth, deleteText);
+
+// Route to get all texts associated with the authenticated user.
+textRouter.get('/all', Auth, getTextByUserId);
+
+export { textRouter };

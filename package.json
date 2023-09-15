@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "ts-node index.ts",
-    "dev": "nodemon index.ts"
+    "dev": "nodemon index.ts",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,html,css,md}\""
   },
   "keywords": [],
   "author": "",
@@ -35,6 +36,7 @@
     "@types/node-fetch": "^2.6.4",
     "@types/nodemailer": "^6.4.9",
     "nodemon": "^3.0.1",
+    "prettier": "^3.0.3",
     "typescript": "^5.2.2"
   }
 }

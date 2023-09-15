@@ -1,13 +1,28 @@
-import { Router } from "express";
-import { LoginUser, Me, createUser, deleteUser, updateUser } from "../controllers/user.controller";
-import { Auth } from "../middlewares/auth.middleware";
+import { Router } from 'express';
+import {
+  LoginUser,
+  Me,
+  createUser,
+  deleteUser,
+  updateUser,
+} from '../controllers/user.controller';
+import { Auth } from '../middlewares/auth.middleware';
 
-const authRouter:Router = Router()
+const authRouter: Router = Router();
 
-authRouter.post("/login", LoginUser)
-authRouter.post("/signup", createUser)
-authRouter.delete("/delete",Auth, deleteUser)
-authRouter.get("/me",Auth, Me)
-authRouter.patch("/update",Auth, updateUser)
+// Route to handle user login.
+authRouter.post('/login', LoginUser);
 
-export{authRouter}
+// Route to handle user signup.
+authRouter.post('/signup', createUser);
+
+// Route to delete the authenticated user's account,
+authRouter.delete('/delete', Auth, deleteUser);
+
+// Route to get information about the authenticated user,
+authRouter.get('/me', Auth, Me);
+
+// Route to update the authenticated user's information,
+authRouter.patch('/update', Auth, updateUser);
+
+export { authRouter };
