@@ -36,7 +36,7 @@ Here are the all information about routes you need to know about
 
 -------
 
-#### create user account:
+#### Create user account:
 ```md
 http://localhost:8000/auth/signup
 ```
@@ -58,7 +58,7 @@ Example request
    }
    
 ```
-#### login:
+#### Login:
 ```md
 http://localhost:8000/auth/login
 ```
