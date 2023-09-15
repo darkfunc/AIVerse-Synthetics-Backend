@@ -4,7 +4,7 @@
 
 AIVerse Synthetics API uses a number of open source projects to work properly:
 
-- [Express] - Nodejs web framework
+- [Express](https://expressjs.com) - Nodejs web framework
 - [Prisma](https://prisma.io) - awesome web-based text editor
 - [Typescript](https://typescriptlang.com) - Free open source high level programming language
 
