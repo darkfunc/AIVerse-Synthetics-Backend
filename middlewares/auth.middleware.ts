@@ -28,8 +28,8 @@ const Auth = async (req: Request, res: Response, next: NextFunction) => {
       return res.status(401).json({ message: "user doesn't exist" });
     }
 
-    //@ts-ignore
     // Attach an object to the request which contains user information.
+    //@ts-ignore
     req.user = { id: user.id.toString(), name: user.name, email: user.email };
     next();
   } catch (err: any) {

@@ -116,12 +116,12 @@ const deleteUser = async (req: Request, res: Response) => {
       if (Array.isArray(images)) {
         images.forEach(async (image) => {
           if (!image) return;
-          //@ts-ignore
           // Remove image files from the file system.
           await promises
             .rm(
               path.join(
                 __dirname.split('controllers').join(''),
+                //@ts-ignore
                 `public/download/${req.user.id}/${image.content}`,
               ),
             )

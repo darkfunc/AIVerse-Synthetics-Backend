@@ -28,10 +28,11 @@ const createImage = async (req: Request, res: Response) => {
       return res.status(400).json({ message: 'bad request' });
     }
 
-    //@ts-ignore
     // Download and store the generated image.
     const isImageDownloaded = await Download(
+      //@ts-ignore
       openaiResponse.data[0].url,
+      //@ts-ignore
       req.user.id.toString(),
       prompt.split(' ').join('-'),
     );
@@ -126,10 +127,10 @@ const deleteImage = async (req: Request, res: Response) => {
     }
 
     // Remove stored images related to the user.
-    //@ts-ignore
     await promises.rm(
       path.join(
         __dirname.split('controllers').join(''),
+        //@ts-ignore
         `public/download/${req.user.id}/${userImage.content}`,
       ),
     );
